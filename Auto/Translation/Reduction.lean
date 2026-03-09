@@ -9,6 +9,7 @@ private instance : ToString TransparencyMode where
   | .default   => "default"
   | .reducible => "reducible"
   | .instances => "instances"
+  | .none      => "none"
 
 private instance : Lean.KVMap.Value TransparencyMode where
   toDataValue t := toString t

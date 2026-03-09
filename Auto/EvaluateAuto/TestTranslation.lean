@@ -110,7 +110,7 @@ where analyzeLine (line : String) : CoreM (Name × Nat × Option Nat) := do
     let .some monoSize := monoSizeStr.toNat?
       | throwError "{decl_name%} :: {monoSizeStr} is not a string representation of a Nat"
     monoSize? := .some monoSize
-  let name := Name.parseUniqRepr line
+  let name := Name.parseUniqRepr line.toString
   return (name, rawSize, monoSize?)
 
 /--
